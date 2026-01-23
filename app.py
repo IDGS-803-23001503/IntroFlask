@@ -1,11 +1,13 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
 #
 @app.route('/')
 def home():
-    return render_template('index.html')
+    titulo = "Bienvenido a la App"
+    lista = ["Elemento 1", "Elemento 2", "Elemento 3"]
+    return render_template('index.html', titulo=titulo, lista=lista)
 
 @app.route('/hola')
 def hola():
@@ -38,26 +40,37 @@ def suma(num1, num2):
 def default(nombre="juan"):
     return f"<h1>Hola, {nombre}!</h1>"
 
-@app.route('/operas/')
-def operas():
-    return '''
-    <form>
-        <label for "name"> Name:</label>
-        <div class="input-group mb-3">
-  <span class="input-group-text" id="basic-addon1">@</span>
-  <input type="text" class="form-control" placeholder="Nombre" aria-label="Nombre" aria-describedby="basic-addon1">
-</div>
+@app.route('/operacionesbas')
+def operacionesbas():
+    return render_template('operasBas.html')
 
-        <label for="name"> apaterno:</label>
-       <div class="input-group mb-3">
-  <span class="input-group-text" id="basic-addon1">@</span>
-  <input type="text" class="form-control" placeholder="Apellido Paterno" aria-label="Apellido Paterno" aria-describedby="basic-addon1">
-</div>
+@app.route('/resultado', methods=['POST'])
+def resultado():
+    num1 = float(request.form['num1'])
+    num2 = float(request.form['num2'])
+    operacion = request.form['operacion']
+    if operacion == 'suma':
+        resultado = num1 + num2
+    elif operacion == 'resta':
+        resultado = num1 - num2
+    elif operacion == 'multiplicacion':
+        resultado = num1 * num2
+    elif operacion == 'division':
+        if num2 != 0:
+            resultado = num1 / num2
+        else:
+            resultado = "Error: División por cero"
+    else:
+        resultado = "Operación no válida"
+    return render_template('resultado.html', resultado=resultado, num1=num1, num2=num2, operacion=operacion)
 
-        <button > enviar </button>
+@app.route('/usuarios')
+def usuarios():
+    return render_template('usuarios.html')
 
-    </form>
-    '''
+@app.route('/alumnos')
+def alumnos():
+    return render_template('alumnos.html')
 
 
 

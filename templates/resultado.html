@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container mt-5 pt-4">
+    <h1>Resultado de la Operación</h1>
+    <p>Número 1: {{ num1 }}</p>
+    <p>Número 2: {{ num2 }}</p>
+    <p>Operación: {{ operacion }}</p>
+    <h1>{{ resultado }}</h1>
+    <a href="/operas/" class="btn btn-secondary">Volver</a>
+</div>
+
+{% endblock %}
